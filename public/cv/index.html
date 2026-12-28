@@ -9,51 +9,83 @@
     <body>
         <header>
             <h1>Vitalii Pianykh</h1>
-            <p><a href="mailto:work@vitalik.cc">work@vitalik.cc</a> | USA | <a href="linkedin.com/in/vpianykh">linkedin.com/in/vpianykh</p></a>
-            <p>Senior Backend Engineer | Distributed Systems | Ex-Indeed · Ex-Wayfair | AWS · Java · C#</p>
+            <p>Senior Software Engineer | US | <a href="mailto:vpianykh@gmail.com">vpianykh@gmail.com</a> | <a href="https://www.linkedin.com/in/vpianykh/">linkedin.com/in/vpianykh</a></p>
         </header>
 
         <p>
-            Senior backend engineer with 10+ years building distributed systems at scale — including owning Indeed's SMB subscription provisioning service and ML infrastructure work at Wayfair. Specializes in scalable APIs, event-driven architecture, and SQL/NoSQL data modeling, with a track record of owning systems end-to-end from architecture through production reliability.
+            Senior backend engineer with 10+ years building distributed systems at scale — including owning Indeed's SMB subscription provisioning service and ML infrastructure work at Wayfair.
+        </p>
+        <p>
+            Specializes in scalable APIs, event-driven architecture, and SQL/NoSQL data modeling, with a track record of owning systems end-to-end from architecture through production reliability.
         </p>
 
-        <h2>Work Experience</h2>
+        <h2>Experience</h2>
 
-        <h3>TCP Software · Senior Software Engineer</h3>
-        <p>May 2024 – Present</p>
-        <p>TCP Software (Providence Equity Partners portfolio company) — time-tracking and workforce management for hundreds of thousands of shift-based and frontline employees</p>
-        <p>Designed and implemented TCP's unified Single Sign-On portal — OIDC on AWS Cognito, single-table DynamoDB schema with DAX caching, API design, and Terraform infrastructure (ECS, Redis). Lets four products (Aladtec, Humanity, TimeClock, mobile app) offload identity and data security to a shared platform, serving ~1,000 client companies at 99.99% auth success.</p>
-        <p>Inherited a stalled data-integration pipeline spanning ~100 SQL Server instances and 1,000 single-tenant databases; built a decoupled, release-train deployment pipeline to free it from the core product's slower release cycle, then grew the team and transitioned ownership to a dedicated engineer.</p>
-        <p>Designed and built a greenfield DynamoDB-based progress-tracking system for bulk client onboarding, engineered to avoid adding latency to the live real-time sync pipeline it shares.</p>
-        <p>Built an automated PowerShell-based machine-setup tool, cutting new developer setup time from ~1 week to ~1 hour (40x).</p>
+        <h3>Senior Software Engineer</h3>
+        <p><strong>TimeClock+ Software | Remote | May 2024 – Nov 2026</strong></p>
+        <ul>
+            <li>Owned the SSO backend from the architect's prototype through production, and coordinated integration with 4 product teams (TimeClock Plus, Humanity, Aladtec, mobile). It serves over 1,000 client companies at 99.99% login success.</li>
+            <li>Built and owned a seeding service that replays a client's existing data through the product event bus, so newly purchased products start fully populated instead of from scratch.</li>
+            <li>Proposed a single-table DynamoDB design with DAX caching, made the case to my manager, and delivered it.</li>
+            <li>Took ownership of infrastructure when the team had no DevOps: built the AWS setup in Terraform (ECS, Redis, Cognito), and added monitoring and alerting.</li>
+            <li>Built a developer setup tool used by 10 engineers, cutting onboarding from ~40 hours to 1 (~400 hours saved).</li>
+            <li>Raised the team's security and design bar by flagging vulnerabilities, such as sensitive endpoints without scoped tokens, and pushing for fixes.</li>
+            <li>Mentored 3 engineers and gave internal talks on DynamoDB modeling, observability, and radical candor.</li>
+        </ul>
+        <p>Tech: ECS, SNS, SQS, DynamoDB, DAX, Cognito, SQL Server, Terraform, Docker, C#, Python, REST, GraphQL</p>
 
-        <h3>Indeed.com · Senior Software Engineer</h3>
-        <p>Aug 2022 – May 2024</p>
-        <p>Owned Indeed's SMB subscription provisioning microservice (tens of thousands of business accounts); led its migration from gRPC to GraphQL as part of a company-wide API strategy shift without disrupting production traffic.</p>
-        <p>Migrated 15 Java projects from Java 8 to 20; identified the same upgrade need across ~1,000 projects company-wide and built an automated dependency-graph migration script, contributed to Indeed's broader modernization initiative.</p>
+        <h3>Software Engineer</h3>
+        <p><strong>Indeed.com | Remote | Aug 2022 – May 2024</strong></p>
+        <ul>
+            <li>Owned the SMB subscription provisioning service (Java, React, and a scheduler that provisions and deprovisions subscriptions sold by sales), serving tens of thousands of business accounts. Started regular sessions with its ~20-person ops team, giving engineers a direct line to users instead of going through the product manager.</li>
+            <li>Led the service's migration from gRPC to GraphQL as part of a company-wide API shift, onboarding 2 engineers to share the work, with no disruption to production traffic.</li>
+            <li>Built franchise billing support, letting multiple franchisee subscriptions be bundled and billed to a single corporate account; completed through pre-launch.</li>
+            <li>Wrote a Python tool that automated upgrading 15 Java projects from Java 8 to 20, finishing in about a week what would have taken several weeks by hand.</li>
+            <li>Migrated ~5 ETL pipelines from an internal MapReduce-style framework to Spark.</li>
+        </ul>
+        <p>Tech: Java, Spring Boot, React, Python, Spark, gRPC, GraphQL, MySQL</p>
 
-        <h3>Wayfair · Machine Learning Engineer</h3>
-        <p>Feb 2022 – Jul 2022</p>
-        <p>Owned a microservice serving a production ML model at ~10K requests/second peak load, primarily consumed by internal batch systems.</p>
-        <p>Designed and implemented a DAG-pipeline observability framework using the VALET methodology on Wayfair's existing DataDog infrastructure, collaborating with the product team to define key pipeline metrics; adopted by the team.</p>
-        <p>Took over a stalled effort to scale an Airflow/Spark ML pipeline into new international markets (UK, EU); resolved deep infrastructure issues (OOM failures, Spark cluster instability) and validated it through successful staging runs before the initiative was deprioritized company-wide.</p>
-        <p>Gathered requirements and authored the design for a multi-model product tag inference pipeline, implementing an initial code draft before transitioning to a different initiative.</p>
+        <h3>ML Engineer</h3>
+        <p><strong>Wayfair | Boston, MA | Feb 2022 – Aug 2022</strong></p>
+        <ul>
+            <li>Owned the inference service and batch jobs for the "predicted winner" and "continuous winner" models, which identify which products will sell well, serving up to ~10K requests per second.</li>
+            <li>Took over a stalled effort to expand the model's Airflow/Spark pipeline from one market to the UK and EU. Fixed the out-of-memory failures and Spark cluster instability blocking it and validated it through staging before the company deprioritized the expansion.</li>
+            <li>Built a human-in-the-loop service that let data scientists send tasks needing human judgment to outside contractors.</li>
+            <li>Designed a pipeline observability framework on DataDog using the VALET method from Google's SRE book, defined key metrics with the product team.</li>
+        </ul>
+        <p>Tech: Python, PySpark, NumPy, Pandas, BigQuery, Kubernetes, Airflow, StatsD, Datadog</p>
 
-        <h3>GlobalLogic · Senior Software Engineer / Technical Lead (client consulting)</h3>
-        <p>Dec 2013 – Oct 2021</p>
-        <p>Microsoft — On a 5-engineer team, decoupled Dynamics CRM from its SQL Server dependency onto a NoSQL data store, continuously integrating against a 1,600-engineer org shipping in parallel branches; resolved a critical blocking bug via a 3-week binary-search investigation across 8-16 hour build cycles.</p>
-        <p>Space Labs — Built a Docker Swarm-based Cassandra cluster for a greenfield patient-telemetry platform (on-prem and cloud); later served as onsite point of contact for a 30-person distributed team during a technology stack upgrade.</p>
-        <p>Siemens — Devised an original field-repair approach for faulty ultrasound probes, avoiding ~$20M in return/replacement costs, across a stack spanning touch-panel UI to low-level software bugs.</p>
-        <p>Additional engagements: MGM (payment-processing microservices), pacemaker-testing equipment configuration portal (led 5-person team), Carlyle Group fund-accounting modernization, Barclays Capital Fixed Income distributed risk calculation engine.</p>
+        <h3>Senior Software Engineer</h3>
+        <p><strong>GlobalLogic | Bellevue, WA | Nov 2013 – Oct 2021</strong></p>
+        <p>Consulting engineer and tech lead for healthcare and enterprise clients.</p>
+        <ul>
+            <li>Siemens Healthineers: devised a field-repair method for faulty ultrasound probes, avoiding ~$20M in return and replacement costs.</li>
+            <li>Microsoft: on a 5-engineer team, moved Dynamics CRM off SQL Server onto a NoSQL store while continuously merging changes from a 1,600-engineer organization.</li>
+            <li>Spacelabs: built the Cassandra cluster for a new ECG monitoring platform, with encryption at rest and in transit to meet HIPAA requirements, plus the Docker images and Swarm configuration to deploy it on-prem and in the cloud. Earlier served as tech lead point of contact for a 30-person team.</li>
+            <li>Medtronic: led a 5-person team building a configuration portal for an IC burn-in oven used to test pacemaker chips, reducing setup errors and scrapped components.</li>
+            <li>Carlyle Group: on the team that turned complex Excel fund-accounting models into a web app, cutting report generation time and audit overhead.</li>
+        </ul>
+        <p>Tech: C#, C++, React, Angular, WPF, SQL Server, Cassandra, Docker Swarm, Azure</p>
 
-        <h2>Technical Skills</h2>
-        <p>Languages: C#, Java, Python, C/C++, Swift, JavaScript/TypeScript</p>
-        <p>Infra: AWS, Docker, Kubernetes, Docker Swarm, Terraform</p>
-        <p>Databases: DynamoDB, MS SQL, Postgres, MariaDB, SQLite, Cassandra, BigQuery</p>
-        <p>ML: PyTorch, Pandas, NumPy, PySpark, DataProc</p>
+        <h3>Software Engineer</h3>
+        <p><strong>EPAM (Barclays Capital) | Kyiv, Ukraine | Jun 2012 – Nov 2013</strong></p>
+        <ul>
+            <li>Worked on a cross-team initiative to display risk calculations and results in real time in a WPF trading application, working directly with fixed income quants and traders.</li>
+            <li>Modernized the risk engine's configuration database, reducing manual configuration errors.</li>
+            <li>Built an API for generating custom XML documents, speeding up document generation.</li>
+        </ul>
+        <p>Tech: C#, C++, WPF</p>
+
+        <h3>Founder</h3>
+        <p><strong><a href="https://handson.money">HandsOn.Money</a> | 2024 – Present</strong></p>
+        <ul>
+            <li>Designed and built an opinionated double-entry accounting app for iPhone, used by hundreds of people.</li>
+            <li>Made it compatible with GnuCash so users can move their existing books in and out.</li>
+            <li>Kept dependencies minimal (Swift, SwiftUI, GRDB, SQLite), and used PostHog analytics to guide product decisions.</li>
+        </ul>
 
         <h2>Education</h2>
-        <p>B.S., Applied Mathematics — East Ukrainian National University</p>
+        <p>B.S. in Applied Mathematics, East Ukrainian National University | 2008 – 2012</p>
 
         <footer>
             <p>DISCLOSURE: I used LLM to produce this CV.</p>
